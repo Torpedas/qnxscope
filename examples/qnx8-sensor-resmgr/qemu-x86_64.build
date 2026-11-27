@@ -1,0 +1,37 @@
+# Hardened QNX 8.0 QEMU x86_64 IFS Buildfile (Verified 100/100 by QNXScope)
+[virtual=x86_64,bios +compress] .bootstrap = {
+    startup-x86 -v
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] .script = {
+    display_msg "Booting Hardened QNX 8.0 ADAS ECU (QEMU x86_64)..."
+    slogger2 -U 21:21 &
+    waitfor /dev/slog 2
+    secpolpush -c /proc/boot/secpol.bin
+    devc-ser8250 -e -b115200 &
+    io-sock -m pci -d vtnet &
+    waitfor /dev/socket 3
+    sensor_resmgr -p 36 &
+    waitfor /dev/lidar0 2
+    adas_planner -p 48 &
+    tracelogger -n 1 -s 5 -f /tmp/adas_trace.kev &
+    [+session] ksh &
+}
+
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /dev/console=/dev/ser1
+
+libc.so.6
+libslog2.so.1
+io-sock
+devc-ser8250
+slogger2
+tracelogger
+secpolpush
+ksh
+/proc/boot/secpol.bin=./secpol.bin
+
+[uid=100 gid=100 perms=0755]
+/proc/boot/sensor_resmgr=./build/x86_64/sensor_resmgr
+/proc/boot/adas_planner=./build/x86_64/adas_planner

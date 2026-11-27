@@ -1,0 +1,28 @@
+# QNX Neutrino 8.0 traceprinter capture — ADAS LiDAR + Brake-by-Wire (4-core QEMU x86_64)
+t:0000100us CPU:00 APS APS_BUDGET part=adas_safety budget=45 used=38
+t:0000110us CPU:00 APS APS_BUDGET part=telemetry_bg budget=20 used=16
+t:0000120us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=sensor_resmgr
+t:0000134us CPU:01 COMM MSG_RECEIVEV proc=sensor_resmgr tid=1 prio=36 client=adas_planner
+t:0000192us CPU:01 COMM MSG_REPLYV proc=sensor_resmgr tid=1 prio=48 client=adas_planner
+t:0000240us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=brake_actuator
+t:0000255us CPU:02 COMM MSG_RECEIVEV proc=brake_actuator tid=1 prio=50 client=adas_planner
+t:0000310us CPU:02 COMM MSG_REPLYV proc=brake_actuator tid=1 prio=50 client=adas_planner
+t:0000420us CPU:01 INT INT_ENTR proc=procnto tid=0 prio=255 irq=0x2c
+t:0000442us CPU:01 INT INT_EXIT proc=procnto tid=0 prio=255 irq=0x2c
+t:0000500us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=telemetry_logger
+t:0000518us CPU:03 COMM MSG_RECEIVEV proc=telemetry_logger tid=1 prio=14 client=adas_planner
+t:0000845us CPU:03 COMM MSG_REPLYV proc=telemetry_logger tid=1 prio=48 client=adas_planner
+t:0000900us CPU:00 APS APS_BUDGET part=adas_safety budget=45 used=42
+t:0000910us CPU:03 APS APS_BUDGET part=telemetry_bg budget=20 used=34
+t:0001010us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=sensor_resmgr
+t:0001022us CPU:01 COMM MSG_RECEIVEV proc=sensor_resmgr tid=1 prio=36 client=adas_planner
+t:0001085us CPU:01 COMM MSG_REPLYV proc=sensor_resmgr tid=1 prio=48 client=adas_planner
+t:0001150us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=brake_actuator
+t:0001164us CPU:02 COMM MSG_RECEIVEV proc=brake_actuator tid=1 prio=50 client=adas_planner
+t:0001222us CPU:02 COMM MSG_REPLYV proc=brake_actuator tid=1 prio=50 client=adas_planner
+t:0001340us CPU:01 COMM MSG_SENDV proc=sensor_resmgr tid=2 prio=36 target=telemetry_logger
+t:0001360us CPU:03 COMM MSG_RECEIVEV proc=telemetry_logger tid=1 prio=14 client=sensor_resmgr
+t:0001495us CPU:03 COMM MSG_REPLYV proc=telemetry_logger tid=1 prio=36 client=sensor_resmgr
+t:0001610us CPU:00 COMM MSG_SENDV proc=adas_planner tid=2 prio=48 target=sensor_resmgr
+t:0001625us CPU:01 COMM MSG_RECEIVEV proc=sensor_resmgr tid=1 prio=36 client=adas_planner
+t:0001690us CPU:01 COMM MSG_REPLYV proc=sensor_resmgr tid=1 prio=48 client=adas_planner

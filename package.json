@@ -1,0 +1,35 @@
+{
+  "name": "qnxscope",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "QNXScope — QNX 8.0 mkifs Buildfile Auditor, Neutrino IPC/APS Trace Latency Analyzer, Host CLI & Interactive Codelab",
+  "license": "MIT",
+  "bin": {
+    "qnxscope": "./dist-cli/cli.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:ui": "vite build",
+    "build:cli": "npx esbuild src/cli.ts --bundle --platform=node --format=esm --banner:js=\"#!/usr/bin/env node\" --outfile=dist-cli/cli.mjs",
+    "build": "npm run build:ui && npm run build:cli",
+    "test:types": "tsc --noEmit",
+    "test:unit": "npx esbuild src/core/qnxscope.test.ts --bundle --platform=node --format=esm --outfile=dist-test/qnxscope.test.mjs && node --test dist-test/qnxscope.test.mjs",
+    "verify": "npm run test:types && npm run test:unit && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  }
+}
